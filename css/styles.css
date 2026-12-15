@@ -1,0 +1,407 @@
+:root {
+  --accent: #e8b931; /* also read by js/main.js */
+  --gutter: clamp(20px, 4vw, 56px);
+
+  --text-bright: #f2f2f4;
+  --text: #d8d8dc;
+  --text-soft: #a6a6ae;
+  --text-muted: #8a8a92;
+  --text-dim: #6e6e76;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+a { color: var(--text); }
+a:hover { color: #fff; }
+
+/* Shared pieces */
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.display {
+  margin: 0;
+  font-family: Syncopate, sans-serif;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+}
+
+.eyebrow.accent { color: var(--accent); }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.fill-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+}
+
+.button-outline {
+  border: 1px solid #5b5b63;
+  color: var(--text-bright);
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.button-outline:hover {
+  background: var(--text-bright);
+  color: #000;
+}
+
+.button-solid,
+.button-solid:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+.button-solid:hover { filter: brightness(1.12); }
+
+/* 03 — Feel the heat */
+
+.heat {
+  position: relative;
+  height: 560px;
+  overflow: hidden;
+}
+
+.heat .fill-canvas { cursor: pointer; }
+
+.heat-caption {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 32px;
+  left: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+/* 04 — What the tank does */
+
+.then-now { padding: 120px var(--gutter) 80px; }
+
+.then-now-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.then-now-title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.then-now-title .display {
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.1;
+}
+
+.then-now-intro {
+  max-width: 380px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.compare {
+  --split: 50%; /* updated by js/main.js while dragging */
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0c0c0e;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.compare-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.photo-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.photo-slot-before {
+  background: #111114;
+  color: #4a4a52;
+}
+
+.photo-slot-after {
+  background: #1a1a1e;
+  color: #5b5b63;
+}
+
+.compare-tag {
+  position: absolute;
+  top: 18px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  pointer-events: none;
+}
+
+.compare-tag-before { left: 18px; }
+
+.compare-tag-after {
+  right: 18px;
+  color: var(--accent);
+}
+
+/* 05 — Two ways in */
+
+.ways-in { padding: 80px var(--gutter) 120px; }
+.ways-in > .eyebrow { margin-bottom: 56px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 40px;
+  border: 1px solid #222226;
+  border-radius: 20px;
+  background: #070708;
+}
+
+.card-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-intro .display {
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.card-intro p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.details,
+.timeline {
+  margin: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid #1c1c20;
+  font-size: 14px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px 16px;
+}
+
+.details dd { margin: 0; }
+
+.details dt,
+.timeline-date {
+  padding-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+}
+
+.timeline-final { color: var(--text-bright); }
+.timeline-final .timeline-date { color: var(--accent); }
+
+.eligibility {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* 06 — A warning */
+
+.warning {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  border-top: 1px solid #141416;
+}
+
+.warning .fill-canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.warning-bar {
+  position: absolute;
+  top: 32px;
+  right: var(--gutter);
+  left: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--text-dim);
+}
+
+.warning-bar button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #2a2a2e;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+/* 07 — Last call */
+
+.last-call {
+  position: relative;
+  height: 640px;
+  overflow: hidden;
+  background: #050506;
+}
+
+.last-call-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none; /* lets the pointer reach the balls behind */
+}
+
+.last-call-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--text-soft);
+  text-shadow: 0 2px 12px #000;
+}
+
+.last-call .display {
+  font-size: clamp(32px, 6vw, 84px);
+  line-height: 1;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.85);
+}
+
+.button-large {
+  align-self: auto;
+  min-height: 52px;
+  padding: 0 34px;
+  letter-spacing: 0.24em;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
+
+.last-call-hint {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--text-dim);
+  text-shadow: 0 2px 10px #000;
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px var(--gutter);
+  border-top: 1px solid #141416;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+.footer a,
+.footer a:hover {
+  padding: 12px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+}

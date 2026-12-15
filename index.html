@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruin Tank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- 03 — Feel the heat -->
+  <section class="heat">
+    <canvas id="heat-canvas" class="fill-canvas" role="img" aria-label="A field of dots spelling a word that glows where the cursor touches it"></canvas>
+    <div class="heat-caption mono">
+      <span>03 — FEEL THE HEAT</span>
+      <span>CLICK TO CHANGE THE WORD</span>
+    </div>
+  </section>
+
+  <!-- 04 — What the tank does -->
+  <section class="container then-now">
+    <div class="then-now-header">
+      <div class="then-now-title">
+        <p class="eyebrow mono">04 — WHAT THE TANK DOES</p>
+        <h2 class="display">Then. Now.</h2>
+      </div>
+      <p class="then-now-intro">Drag the line. Past finalists on pitch night, and where they are today.</p>
+    </div>
+    <div id="compare" class="compare">
+      <!-- Photo slots: replace the text in each with an <img>. -->
+      <div class="photo-slot photo-slot-before mono">PITCH-NIGHT PHOTO</div>
+      <div class="compare-after">
+        <div class="photo-slot photo-slot-after mono">SAME TEAM, TODAY</div>
+      </div>
+      <span class="compare-tag compare-tag-before mono">DAY ONE</span>
+      <span class="compare-tag compare-tag-after mono">TODAY</span>
+    </div>
+  </section>
+
+  <!-- 05 — Two ways in -->
+  <section class="container ways-in">
+    <p class="eyebrow mono">05 — TWO WAYS IN</p>
+    <div class="cards">
+
+      <article id="attend" class="card">
+        <div class="card-intro">
+          <span class="eyebrow mono">I. ATTEND</span>
+          <h3 class="display">Watch from the dark.</h3>
+          <p>One night. A handful of founders. A few minutes each to convince a room that has heard every pitch before. Seats are limited and the room fills.</p>
+        </div>
+        <dl class="details">
+          <dt class="mono">WHEN</dt><dd>[DATE], [TIME]</dd>
+          <dt class="mono">WHERE</dt><dd>[VENUE], UCLA</dd>
+          <dt class="mono">WHO</dt><dd>Students, founders, investors, the curious</dd>
+          <dt class="mono">DRESS</dt><dd>[DRESS CODE]</dd>
+        </dl>
+        <a href="#" class="button button-outline mono">RSVP ON LUMA →</a>
+      </article>
+
+      <article id="compete" class="card">
+        <div class="card-intro">
+          <span class="eyebrow mono accent">II. COMPETE</span>
+          <h3 class="display">Step into the light.</h3>
+          <p>We are looking for founders building something that should not exist yet. Few are chosen. Those who are pitch for [PRIZE] in front of [JUDGES].</p>
+        </div>
+        <ol class="timeline">
+          <li><span class="timeline-date mono">[DATE]</span><span>Applications open</span></li>
+          <li><span class="timeline-date mono">[DATE]</span><span>Applications close</span></li>
+          <li><span class="timeline-date mono">[DATE]</span><span>Finalists contacted, quietly</span></li>
+          <li class="timeline-final"><span class="timeline-date mono">[DATE]</span><span>Bruin Tank</span></li>
+        </ol>
+        <p class="eligibility">Eligibility: [WHO CAN APPLY]</p>
+        <a href="#" class="button button-solid mono">APPLY →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 06 — A warning -->
+  <section class="warning">
+    <canvas id="fall-canvas" class="fill-canvas" role="img" aria-label="Most ideas don't survive the tank. The words fall and can be thrown around."></canvas>
+    <div class="warning-bar mono">
+      <span>06 — A WARNING</span>
+      <button type="button" id="fall-toggle" class="mono">DROP IT</button>
+    </div>
+  </section>
+
+  <!-- 07 — Last call -->
+  <section class="last-call">
+    <canvas id="balls-canvas" class="fill-canvas" aria-hidden="true"></canvas>
+    <div class="last-call-content">
+      <p class="last-call-eyebrow mono">07 — LAST CALL</p>
+      <h2 class="display">ENTER<br>THE TANK</h2>
+      <a href="#compete" class="button button-solid button-large mono">APPLY</a>
+      <p class="last-call-hint mono">SHOVE THEM. CLICK TO SCATTER.</p>
+    </div>
+  </section>
+
+  <footer class="footer mono">
+    <span>SIGMA ETA PI · UCLA</span>
+    <span>BRUIN TANK · [YEAR]</span>
+    <a href="#">INSTAGRAM</a>
+  </footer>
+
+</body>
+</html>
